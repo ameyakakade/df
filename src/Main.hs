@@ -4,6 +4,7 @@ import           Evaluator
 import           Parser
 import           Stdlib
 import           Types
+import           Paths_df
 
 import           Control.Applicative
 import           Control.Exception
@@ -71,12 +72,13 @@ main = do
     let globalSym = check "-definitions"
     let debug     = check "-debug"
 
+    stdlib <- getDataFileName "stdlib.df" >>= readFile
     code <- Control.Exception.try $ fmap concat (traverse readFile fn) :: IO (Either IOException String)
     res <- runMaybeT
       (do
           code <- case code of
                     Left e -> do liftIO $ putStrLn $ "Could not open file: " ++ show e; nothing
-                    Right code -> pure code
+                    Right code -> pure $ stdlib ++ "\n" ++ code
           let (ps, res) = runParser programParser code
           if null (st_str ps)
             then return ()

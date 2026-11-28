@@ -1,0 +1,15 @@
+(define foldr
+  '(lambda (f foldr-list acc)
+     (if foldr-list
+         (f (car foldr-list) (foldr f (cdr foldr-list) acc)) acc))) ; Return accumulator if list is empty
+
+(define foldl
+  '(lambda (fn list acc)
+     (if (cdr list)
+         (foldl fn (cdr list) (fn (car list) acc) ) acc)))
+
+(define map
+  '(lambda (fn map-list)
+     (if map-list (cons (fn (car map-list)) (map fn (cdr map-list))))))
+
+(define list '(lambda (ls) (map '(lambda (a) (eval a)) ls)))

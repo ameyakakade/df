@@ -1,9 +1,3 @@
-(define map
-  '(lambda (fn map-list)
-     (if map-list (cons (fn (car map-list)) (map fn (cdr map-list))))))
-
-(define list '(lambda (ls) (map '(lambda (a) (eval a)) ls)))
-
 (define defun
   '(macro (name args body)
           (list '('define name

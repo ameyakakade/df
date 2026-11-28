@@ -18,10 +18,6 @@
                     (if (= carry 0) '() carry)))))))
        (add-two-numbers-helper list-1 list-2 0))))
 
-(define map
-  '(lambda (fn list)
-     (if list (cons (fn (car list)) (map fn (cdr list))))))
-
 ; testing the function on multiple inputs
 ; use the repl to test on more inputs
 (define output (map '(lambda (inps) (add-two-numbers (car inps) (car (cdr inps))))
