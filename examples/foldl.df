@@ -1,11 +1,11 @@
 ;; foldl is defined and used, to calculate 5!, and sum of 1 to 5
 
-(define foldl
-  '(lambda (fn list acc)
+(defun foldl
+  (fn list acc)
      (if (cdr list)
          (foldl fn (cdr list) (fn (car list) acc) )
          acc ; Return accumulator if list is empty
-         )))
+         ))
 
 (define a
   (foldl '(lambda (v acc) (* v acc)) '(1 2 3 4 5) 1))

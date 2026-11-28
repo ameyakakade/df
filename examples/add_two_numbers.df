@@ -1,11 +1,11 @@
 ; https://leetcode.com/problems/add-two-numbers/
-(define add-two-numbers
-  '(lambda (list-1 list-2)
-     (let ((define or '(lambda (a b) (if a 't (if b 't))))
-           (define mod-10
-             '(lambda (a) (- a (* 10 (/ a 10)))))
-           (define add-two-numbers-helper
-             '(lambda (l1 l2 carry)
+(defun add-two-numbers
+  (list-1 list-2)
+     (let ((defun or (a b) (if a 't (if b 't)))
+           (defun mod-10
+             (a) (- a (* 10 (/ a 10))))
+           (defun add-two-numbers-helper
+             (l1 l2 carry)
              (let ((define e1 (if l1 (car l1) 0))
                    (define e2 (if l2 (car l2) 0))
                    (define res0 (+ e1 (+ e2 carry)))
@@ -15,8 +15,8 @@
                 res
                 (if (or l1 l2)
                     (add-two-numbers-helper (cdr l1) (cdr l2) carry)
-                    (if (= carry 0) '() carry)))))))
-       (add-two-numbers-helper list-1 list-2 0))))
+                    (if (= carry 0) () carry))))))
+       (add-two-numbers-helper list-1 list-2 0)))
 
 ; testing the function on multiple inputs
 ; use the repl to test on more inputs

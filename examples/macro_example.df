@@ -1,3 +1,4 @@
+; This macro is more convenient than binding a lambda to a function.
 (define defun
   '(macro (name args body)
           (list '('define name

@@ -1,8 +1,8 @@
 ;; Problem 10 from '99 problems in Lisp'
 ;; https://www.ic.unicamp.br/~meidanis/courses/mc336/problemas-lisp/L-99_Ninety-Nine_Lisp_Problems.html
 
-(define helper
-  '(lambda (elem ls)
+(defun helper
+  (elem ls)
      (if ls
          ;; If acc is not empty
          (let ((define fst (car ls))
@@ -10,15 +10,13 @@
                (define fnum  (car (cdr fst))))
            ;;(cons fst (cons felem fnum))
             (if (= felem elem)
-                (cons (cons felem (cons (+ fnum 1) '())) (cdr ls))
-                (cons (cons elem (cons 1 '())) ls)))
+                (cons (cons felem (cons (+ fnum 1) ())) (cdr ls))
+                (cons (cons elem (cons 1 ())) ls)))
          ;; when acc is empty
-         (cons (cons elem (cons 1 '())) '()))))
+         (cons (cons elem (cons 1 ())) ())))
 
 ;; Encodes how many times each element was repeated.
-(define encode
-  '(lambda (ls)
-     (foldr helper ls '())))
+(defun encode (ls) (foldr helper ls ()))
 
 (encode '(a a a a b c c a a d e e e e))
 ;-- TEST BLOCK --
