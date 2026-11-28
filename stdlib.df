@@ -1,13 +1,3 @@
-(define foldr
-  '(lambda (f foldr-list acc)
-     (if foldr-list
-         (f (car foldr-list) (foldr f (cdr foldr-list) acc)) acc)))
-
-(define foldl
-  '(lambda (fn list acc)
-     (if (cdr list)
-         (foldl fn (cdr list) (fn (car list) acc) ) acc)))
-
 (define map
   '(lambda (fn map-list)
      (if map-list (cons (fn (car map-list)) (map fn (cdr map-list))))))
@@ -23,3 +13,13 @@
   (defun-name defun-args defun-body)
   (list '('define defun-name
                   (list '('quote (list '('lambda defun-args defun-body)))))))
+
+(defun foldr
+  (f foldr-list acc)
+  (if foldr-list
+      (f (car foldr-list) (foldr f (cdr foldr-list) acc)) acc))
+
+(defun foldl
+  (fn list acc)
+  (if (cdr list)
+      (foldl fn (cdr list) (fn (car list) acc) ) acc))
