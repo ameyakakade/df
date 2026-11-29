@@ -42,6 +42,6 @@ data ProgramState = ProgramState {
     traceFlag   :: TraceFlag
     } deriving (Show)
 
-initState = ProgramState M.empty 0 [] StepIn
+initState = ProgramState M.empty 0 [] None
 
 type StateP a = EitherT String (StateT ProgramState IO) a

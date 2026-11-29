@@ -14,9 +14,9 @@ predefined = M.fromList [
     ("*", operators "*"),
     ("/", operators "/"),
     ("=", equals),
-    ("car", car),
+    ("car", stdcar),
     ("cons", cons),
-    ("cdr", cdr),
+    ("cdr", stdcdr),
     ("negate", Stdlib.negate),
     ("print", Unary $ \a -> liftIO (print a) >> pure a)
     ]
@@ -33,15 +33,21 @@ operators s = Binary $ case s of
 equals :: Fun
 equals = Binary $ \a b -> pure $ if a == b then Str "t" else Nil
 
-car :: Fun
-car = Unary $ \case Cons a _ -> pure a
-                    Nil -> pure Nil
-                    a -> left $ "car function expects a cons cell or nil as argument -> " ++ show a
+stdcar :: Fun
+stdcar = Unary $ \case Cons a _ -> pure a
+                       Nil -> pure Nil
+                       a -> left $ "car function expects a cons cell or nil as argument -> " ++ show a
 
-cdr :: Fun
-cdr = Unary $ \case Cons _ a  -> pure a
-                    Nil -> pure Nil
-                    _ -> left "cdr function expects a cons cell or nil as argument"
+stdcdr :: Fun
+stdcdr = Unary $ \case Cons _ a  -> pure a
+                       Nil -> pure Nil
+                       _ -> left "cdr function expects a cons cell or nil as argument"
+
+car :: Atom -> Atom
+car (Cons a _) = a
+
+cdr :: Atom -> Atom
+cdr (Cons _ a) = a
 
 cons :: Fun
 cons = Binary $ \a b -> pure (Cons a b)
