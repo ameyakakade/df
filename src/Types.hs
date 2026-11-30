@@ -31,7 +31,7 @@ data Fun = Unary (Atom -> Result)
          | Binary (Atom -> Atom -> Result)
          | Ternary (Atom -> Atom -> Result)
 
-data TraceFlag = None | Trace | StepIn | StepOver deriving Show
+data TraceFlag = None | Trace deriving Show
 
 -- Stores map of string to scope no and atom
 -- Stores current scope index

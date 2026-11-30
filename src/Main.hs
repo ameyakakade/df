@@ -57,7 +57,6 @@ atomParser = fmap Quote (char '\'' *> parse) <|> parse
 programParser :: Parser Atom
 programParser = junk *> fmap listToCons (Parser.many (atomParser <* junk)) <* junk
 
-
 main :: IO ()
 main = do
     args <- getArgs

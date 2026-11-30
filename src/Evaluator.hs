@@ -181,16 +181,6 @@ tracer fn expr = gets traceFlag >>= \case
         r <- fn expr
         modify (\s -> s { trace = tail (trace s) })
         return r
-    StepIn -> do
-        modify (\s -> s { trace = expr:trace s })
-        r <- fn expr
-        t <- gets trace
-        liftIO $ do
-            putStr " -> "
-            print r
-            traverse_ (\a -> print a >> putStrLn "") (take 7 t)
-        modify (\s -> s { trace = tail (trace s) })
-        return r
 
 error :: String -> StateP a
 error a = gets traceFlag
