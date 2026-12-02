@@ -1,4 +1,5 @@
 {-# LANGUAGE LambdaCase #-}
+{-# LANGUAGE TupleSections #-}
 module Evaluator where
 
 import Types
@@ -54,15 +55,12 @@ lambdaEvalH (Cons (Cons (Str "lambda") (Cons argList (Cons expr Nil))) args) = d
                 "\n" ++ "Args are: " ++ show args)
       else return Nil
     inNewScope $ do
-        traverse_
-          (\(Cons aname aexpr) -> do
-                let an = aname
-                ae <- evaluator aexpr
-                case an of
-                  Str a -> defineSymbol a ae
-                  _ -> error $ "Tried to bind " ++ show an ++ " to " ++ show ae
-          )
-          (consToList $ consZip argList args)
+        ls <- traverse
+              (\(Cons aname aexpr) -> fmap ((aname,)) (evaluator aexpr))
+              (consToList $ consZip argList args)
+        traverse_ (\(an, ae) -> case an of
+                      Str a -> defineSymbol a ae
+                      _ -> error $ "Tried to bind " ++ show an ++ " to " ++ show ae) ls
         evaluator expr
 
 lambdaEvalH l = error $ "Invalid lambda, " ++ show l
