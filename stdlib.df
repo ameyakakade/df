@@ -23,3 +23,31 @@
   (fn list acc)
   (if (cdr list)
       (foldl fn (cdr list) (fn (car list) acc) ) acc))
+
+(defun or (a b) (if a 't (if b 't)))
+
+(defun and (a b) (if a (if b 't)))
+
+(defun length (length-ls) (if length-ls (+ 1(length (cdr length-ls))) 0))
+
+(defun take (take-a take-ls)
+  (if (and (< 0 take-a) take-ls)
+      (cons (car take-ls) (take (- take-a 1) (cdr take-ls))) ()))
+
+(defun drop (drop-a drop-ls)
+  (if (and (< 0 drop-a) drop-ls)
+      (drop (- drop-a 1) (cdr drop-ls)) drop-ls))
+
+; merge sort for list of ints
+(defun sort (sort-ls)
+  (let ((defun sort-merge-fn (a b)
+          (if a (if b (let ((define hda (car a))
+                            (define hdb (car b)))
+                        (if (> hda hdb)
+                            (cons hdb (sort-merge-fn a (cdr b)))
+                            (cons hda (sort-merge-fn (cdr a) b)))) a) b))
+        (define len (length sort-ls))
+        (define n (/ len 2)))
+    (if (> len 1)
+        (sort-merge-fn (sort (take n sort-ls)) (sort (drop n sort-ls)))
+        sort-ls)))

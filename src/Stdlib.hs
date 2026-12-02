@@ -13,6 +13,8 @@ predefined = M.fromList [
     ("-", operators "-"),
     ("*", operators "*"),
     ("/", operators "/"),
+    ("<", comparison "<"),
+    (">", comparison ">"),
     ("=", equals),
     ("car", stdcar),
     ("cons", cons),
@@ -28,7 +30,14 @@ operators s = Binary $ case s of
   "*" -> fn (*)
   "/" -> fn div
   where fn f (Num a) (Num b) = pure (Num (f a b))
-        fn f _ _             = left "Can apply only with numbers."
+        fn f a b             = left "Can apply only with numbers."
+
+comparison :: String -> Fun
+comparison s = Binary $ case s of
+  "<" -> fn (<)
+  ">" -> fn (>)
+  where fn f (Num a) (Num b) = pure (if (f a b) then Str "t" else Nil)
+        fn f a b             = left $ "Can apply only with numbers. -> " ++ show a ++ " " ++ show b
 
 equals :: Fun
 equals = Binary $ \a b -> pure $ if a == b then Str "t" else Nil
