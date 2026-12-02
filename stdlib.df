@@ -19,10 +19,10 @@
   (if foldr-list
       (f (car foldr-list) (foldr f (cdr foldr-list) acc)) acc))
 
-(defun foldl
-  (fn list acc)
-  (if (cdr list)
-      (foldl fn (cdr list) (fn (car list) acc) ) acc))
+(defun foldl (fn foldl-list acc)
+  (if foldl-list
+      (foldl fn (cdr foldl-list) (fn (car foldl-list) acc))
+      acc ))
 
 (defun or (a b) (if a 't (if b 't)))
 
@@ -39,15 +39,18 @@
       (drop (- drop-a 1) (cdr drop-ls)) drop-ls))
 
 ; merge sort for list of ints
-(defun sort (sort-ls)
+(defun sort-by (greater-than sort-ls)
   (let ((defun sort-merge-fn (a b)
           (if a (if b (let ((define hda (car a))
                             (define hdb (car b)))
-                        (if (> hda hdb)
+                        (if (greater-than hda hdb)
                             (cons hdb (sort-merge-fn a (cdr b)))
                             (cons hda (sort-merge-fn (cdr a) b)))) a) b))
         (define len (length sort-ls))
         (define n (/ len 2)))
     (if (> len 1)
-        (sort-merge-fn (sort (take n sort-ls)) (sort (drop n sort-ls)))
+        (sort-merge-fn (sort-by greater-than (take n sort-ls)) (sort-by greater-than (drop n sort-ls)))
         sort-ls)))
+
+; merge sort for list of ints
+(defun sort (sort-ls) (sort-by '(lambda (a b) (> a b)) sort-ls))
