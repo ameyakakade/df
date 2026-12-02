@@ -192,21 +192,21 @@ Equality operator,
 
 And functions for creating and deconstructing lists.
 
-*car* is used to get the first element of the list.
-*cdr* is used to get the rest of the elements of the list.
+*car* is used to get the first element of a cons cell.
+*cdr* is used to get the second element  of a cons cell.
 ```racket
 (car '(1 2 3)) ;; returns 1
 (cdr '(1 2 3)) ;; returns '(2 3)
 ```
 
-*cons* is used to construct a list
+*cons* is used to construct a cons cell.
 ```racket
 (cons 1 2)
 ```
 
-Cons cells HERE are unusually implemented and quite limited, probably
-will fix them, read more about cons cell here, and try them in a
-proper Lisp:
+In a proper list the last cons cell has the 2nd element as `nil`.
+
+Read more about cons cell here:
 https://en.wikipedia.org/wiki/Cons
 
 ### Output
