@@ -4,11 +4,11 @@
   (fn list acc)
      (if (cdr list)
          (foldl fn (cdr list) (fn (car list) acc) )
-         acc ; Return accumulator if list is empty
+         (fn (car list) acc) ; Return accumulator if list is empty
          ))
 
 (define a
-  (foldl '(lambda (v acc) (* v acc)) '(1 2 3 4 5) 1))
+  (foldl '(lambda (v acc) (* v acc)) '(3 4 5) 1))
 ; foldl takes a lambda as argument.
 
 (define b
